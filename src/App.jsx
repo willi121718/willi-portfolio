@@ -1,162 +1,222 @@
-import './App.css'
+﻿import './App.css'
+
+const githubUrl = 'https://github.com/willi121718'
+const linkedinUrl = 'https://www.linkedin.com/in/willi-febriansyah-31539a208'
+const emailUrl = 'mailto:willifebrian121718@gmail.com'
+const cvUrl = import.meta.env.PUBLIC_CV_URL
 
 const projects = [
   {
-    number: '01',
-    name: 'Laundrykan',
-    category: 'Full-Stack Application',
-    description:
-  'Full-stack laundry service management platform featuring role-based access for customers, laundry owners, and administrators. Includes order management, digital wallet, Midtrans Snap Sandbox integration, refunds, and automated testing.',
-    stack: ['Laravel 13', 'PHP', 'MySQL / SQLite', 'Midtrans Sandbox'],
+    id: 'stockify',
+    name: 'Stockify ERP',
+    category: 'ERP distributor barang · 2026',
+    status: 'v1.0.0-portfolio · Selesai',
     featured: true,
-    link: 'https://github.com/willi121718/Laundrykan',
-    label: 'REAL APPLICATION PREVIEW',
-    visual: 'laundry',
+    problem: 'Distribusi barang membutuhkan pencatatan stok, pembelian, dan penjualan yang saling terhubung.',
+    solution: 'Membangun ERP dengan arsitektur Modular Monolith, RBAC lima peran, dan transaksi database atomik.',
+    features: [
+      'Master data, inventory, opening stock, stock adjustment, dan stock transfer',
+      'Purchase order dan goods receipt, sales order dan goods issue',
+      'Financial summary, dashboard, dan reporting',
+      'Automated testing dan CI/CD',
+    ],
+    outcome: 'Rilis portofolio full-stack pribadi untuk mendemonstrasikan alur distribusi barang secara nonkomersial.',
+    stack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Node.js', 'Express.js', 'PostgreSQL', 'Supabase', 'Prisma', 'Vercel', 'GitHub Actions'],
+    demo: 'https://stockify-erp-three.vercel.app',
+    demoNote: 'Akses fitur ERP memerlukan akun dari administrator.',
+    screenshot: {
+      src: '/images/stockify-dashboard.png',
+      alt: 'Dashboard demo Stockify ERP dengan indikator stok dan ringkasan pembelian serta penjualan',
+      label: 'Dashboard Stockify ERP dengan data demo',
+      width: 1440,
+      height: 1080,
+      details: [
+        { label: 'Laporan stok', src: '/images/stockify-inventory-report.png' },
+        { label: 'Pesanan pembelian', src: '/images/stockify-purchasing.png' },
+        { label: 'Ringkasan keuangan', src: '/images/stockify-financial-summary.png' },
+      ],
+    },
   },
   {
-    number: '02',
+    id: 'tryouthub',
+    name: 'TryoutHub',
+    category: 'EdTech · 2026',
+    status: 'Pilot v1 · Portofolio online terverifikasi',
+    problem: 'Pelaksanaan tryout membutuhkan pengelolaan soal, akses peserta, dan pengolahan hasil dalam satu alur.',
+    solution: 'Membangun dan men-deploy aplikasi full-stack dengan autentikasi, pengelolaan soal, pelaksanaan tryout, dan pengolahan hasil.',
+    outcome: 'Pilot berfokus pada alur tryout. Pendaftaran publik dan pembayaran dinonaktifkan.',
+    stack: ['Node.js', 'NestJS', 'Prisma', 'PostgreSQL', 'Neon', 'Vercel'],
+  },
+  {
+    id: 'laundrykan',
+    name: 'Laundrykan',
+    category: 'Marketplace jasa laundry · 2026',
+    status: 'Interactive Frontend Portfolio',
+    problem: 'Pelanggan perlu menemukan jasa laundry, sementara pemilik dan admin perlu menangani layanan serta pesanan.',
+    solution: 'Membuat alur untuk Customer, Owner, dan Admin, dengan peta Leaflet dan antarmuka responsif. Aplikasi asal memakai Laravel, PHP, Blade, Tailwind CSS, dan database relasional.',
+    outcome: 'Demo frontend memakai data mock dan state browser lokal. Alur transaksi dan pembayaran berupa simulasi.',
+    stack: ['Laravel', 'PHP', 'Blade', 'Tailwind CSS', 'Leaflet', 'Database relasional'],
+    demo: 'https://laundrykan-demo.vercel.app',
+    screenshot: {
+      src: '/images/laundrykan-demo.webp',
+      alt: 'Halaman utama demo Laundrykan dengan keterangan simulasi',
+      label: 'Screenshot demo frontend',
+      width: 1440,
+      height: 900,
+    },
+  },
+  {
+    id: 'kerinci-kultur',
     name: 'Kerinci Kultur',
-    category: 'Web Information System',
-    description:
-      'Sistem informasi pemesanan paket wisata berbasis web untuk membantu pelanggan menemukan paket dan melakukan pemesanan secara online.',
-    stack: ['PHP', 'MySQL', 'Bootstrap'],
-    featured: false,
-    link: 'https://github.com/willi121718',
-    label: 'INFORMATION SYSTEM',
-    visual: 'kerinci',
+    category: 'Sistem informasi pemesanan paket wisata',
+    status: 'Proyek skripsi',
+    problem: 'Pelanggan membutuhkan cara untuk menemukan dan memesan paket wisata secara daring.',
+    solution: 'Membangun sistem pengelolaan paket dan pemesanan dengan database MySQL dan pembuatan laporan PDF menggunakan mPDF.',
+    outcome: 'Proyek skripsi mendemonstrasikan alur dari pengelolaan paket hingga pemesanan dan laporan.',
+    stack: ['PHP', 'MySQL', 'Bootstrap', 'mPDF'],
   },
 ]
 
 const skills = [
-  { number: '01', title: 'Backend', tools: 'PHP / Laravel / REST API' },
-  { number: '02', title: 'Database', tools: 'MySQL / SQLite / SQL / Migrations' },
-  { number: '03', title: 'Frontend', tools: 'HTML / CSS / JavaScript / React' },
-  { number: '04', title: 'Engineering', tools: 'Git / GitHub / Postman / PHPUnit / API Testing' },
+  { title: 'Bahasa & markup', tools: 'PHP, JavaScript, TypeScript, SQL, HTML, CSS' },
+  { title: 'Frontend', tools: 'React, Vite, Blade, Tailwind CSS, Bootstrap, shadcn/ui' },
+  { title: 'Backend', tools: 'Laravel, Node.js, Express.js, NestJS, REST API' },
+  { title: 'Database', tools: 'PostgreSQL, MySQL, SQLite, Prisma, Eloquent' },
+  { title: 'Cloud & DevOps', tools: 'Vercel, Supabase, Neon, Git, GitHub, GitHub Actions, CI/CD' },
+  { title: 'Engineering', tools: 'MVC, Modular Monolith, desain database, transaksi, autentikasi, RBAC, CSRF, RLS, automated testing' },
+  { title: 'Tools', tools: 'Postman, npm, Composer, AI-assisted development' },
 ]
 
 function Arrow({ diagonal = false }) {
-  return <span aria-hidden="true">{diagonal ? '↗' : '↘'}</span>
+  return <span aria-hidden="true">{diagonal ? '↗' : '↓'}</span>
 }
 
-function ProjectVisual({ project }) {
+function ProjectVisual({ screenshot }) {
   return (
-    <div className={`project-visual ${project.visual}`}>
-      <div className="visual-topline">
-        <span>W / PROJECT-{project.number}</span>
-        <span>{project.label}</span>
-      </div>
+    <figure className="project-preview">
+      <a href={screenshot.src} target="_blank" rel="noreferrer" aria-label={`Buka gambar ukuran penuh: ${screenshot.alt}`}>
+        <img
+          src={screenshot.src}
+          alt={screenshot.alt}
+          width={screenshot.width}
+          height={screenshot.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <figcaption>
+        {screenshot.label}
+        {screenshot.details && (
+          <ul className="project-preview-links" aria-label="Screenshot Stockify ERP lainnya">
+            {screenshot.details.map(({ label, src }) => (
+              <li key={src}>
+                <a href={src} target="_blank" rel="noreferrer">
+                  {label} <Arrow diagonal />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </figcaption>
+    </figure>
+  )
+}
 
-      {project.featured ? (
-        <a
-          className="laundry-real-preview"
-          href="/images/laundrykan-home.png"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Buka screenshot halaman utama Laundrykan"
-        >
-          <img
-            src="/images/laundrykan-home.png"
-            alt="Screenshot halaman utama aplikasi Laundrykan"
-            loading="lazy"
-          />
-          <span className="preview-label">
-            LAUNDRYKAN / HOMEPAGE ↗
-          </span>
-        </a>
-      ) : (
-        <div className="kerinci-art">
-          <span className="kerinci-orbit orbit-one" />
-          <span className="kerinci-orbit orbit-two" />
-          <span className="kerinci-sun" />
-          <div className="kerinci-title">
-            <small>EXPLORE THE EXPERIENCE</small>
-            <strong>
-              KERINCI
-              <br />
-              KULTUR<span>.</span>
-            </strong>
-            <span className="kerinci-caption">
-              TOURISM BOOKING SYSTEM — 002
-            </span>
+function ProjectCard({ project }) {
+  return (
+    <article className={`project-card${project.featured ? ' featured' : ''}`} aria-labelledby={project.id}>
+      <div className="project-info">
+        <header className="project-heading">
+          {project.featured && <p className="eyebrow">Proyek unggulan</p>}
+          <p className="project-category">{project.category}</p>
+          <h3 id={project.id}>{project.name}<span>.</span></h3>
+          <p className="project-status">{project.status}</p>
+        </header>
+
+        {project.screenshot && <ProjectVisual screenshot={project.screenshot} />}
+
+        <dl className="project-case">
+          <div>
+            <dt>Masalah</dt>
+            <dd>{project.problem}</dd>
           </div>
-          <div className="kerinci-coordinate">01°45′ S / 101°15′ E</div>
-        </div>
-      )}
+          <div>
+            <dt>Solusi</dt>
+            <dd>{project.solution}</dd>
+            {project.features && (
+              <dd>
+                <ul>
+                  {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+              </dd>
+            )}
+          </div>
+          <div>
+            <dt>Hasil</dt>
+            <dd>{project.outcome}</dd>
+          </div>
+        </dl>
 
-      <span className="visual-index">{project.number}</span>
-    </div>
+        <ul className="tech-list" aria-label={`Stack ${project.name}`}>
+          {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+        </ul>
+
+        {project.demo && (
+          <div className="project-actions">
+            <a
+              className={`button ${project.featured ? 'button-lime' : 'button-outline'}`}
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Lihat demo ${project.name} (tab baru)`}
+            >
+              Lihat demo <Arrow diagonal />
+            </a>
+            {project.demoNote && <p>{project.demoNote}</p>}
+          </div>
+        )}
+      </div>
+    </article>
   )
 }
 
 function App() {
   return (
     <div className="portfolio">
+      <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
       <div className="top-line" />
 
       <header className="navbar">
-        <a className="brand" href="#home" aria-label="Willi Dev home">
-          willi<span>.dev</span><i>®</i>
-        </a>
-
+        <a className="brand" href="#home" aria-label="Willi Dev, beranda">willi<span>.dev</span></a>
         <nav aria-label="Navigasi utama">
-          <a href="#about">Tentang</a>
-          <a href="#skills">Keahlian</a>
           <a href="#projects">Proyek</a>
+          <a href="#career">Karier</a>
+          <a href="#skills">Keahlian</a>
+          <a href="#contact">Kontak</a>
         </nav>
-
-        <a className="nav-contact" href="#contact">
-          Mari terhubung <Arrow diagonal />
-        </a>
       </header>
 
-      <main>
-        <section className="hero section-wrap" id="home">
-          <div className="hero-copy">
-            <div className="availability">
-              <span className="status-dot" />
-              OPEN TO OPPORTUNITIES
-              <span className="availability-year">2026</span>
-            </div>
-
-            <p className="eyebrow">FULL-STACK DEVELOPER / INDONESIA</p>
-
-            <h1>
-              I BUILD
-              <br />
-              <span className="headline-outline">DIGITAL</span>
-              <br />
-              <span className="headline-lime">SOLUTIONS.</span>
-            </h1>
-
+      <main id="main-content" tabIndex={-1}>
+        <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
+          <div className="hero-copy" id="about">
+            <p className="availability"><span className="status-dot" /> Terbuka untuk peluang kerja</p>
+            <h1 id="hero-title">Willi <span className="headline-lime">Febriansyah</span></h1>
+            <p className="hero-role">Junior Full-stack Developer</p>
             <p className="hero-description">
-              Halo, saya Willi. Saya membangun aplikasi web dengan fokus pada
-              backend, integrasi API, dan sistem yang menyelesaikan masalah nyata.
+              Lulusan S1 Sistem Informasi dan D3 Manajemen Informatika dengan pengalaman proyek ERP,
+              EdTech, marketplace, dan sistem informasi. Menggunakan React, TypeScript, Node.js,
+              Laravel, dan PostgreSQL untuk perancangan database, REST API, autentikasi, pengujian,
+              dan cloud deployment.
             </p>
-
             <div className="hero-actions">
-              <a className="button button-lime" href="#projects">
-                Explore my work <Arrow />
-              </a>
-              <a
-                className="button button-outline"
-                href="https://github.com/willi121718"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub <Arrow diagonal />
-              </a>
+              <a className="button button-lime" href="#projects">Lihat proyek <Arrow /></a>
+              {cvUrl && <a className="button button-outline" href={cvUrl} download>Unduh CV</a>}
             </div>
-
-            <div className="hero-meta">
-              <span><i /> BASED IN INDONESIA</span>
-              <span>PHP · LARAVEL · REACT</span>
-            </div>
+            <p className="hero-location">Jambi, Indonesia · Bersedia relokasi ke seluruh Indonesia</p>
           </div>
 
-          <div className="hero-art">
-            <div className="hero-art-label">SELECTED WORK / 2026</div>
+          <div className="hero-art" aria-hidden="true">
             <div className="hero-art-grid" />
-
             <div className="hero-monogram">
               <span>W</span>
               <i className="monogram-corner corner-one" />
@@ -164,80 +224,55 @@ function App() {
               <i className="monogram-corner corner-three" />
               <i className="monogram-corner corner-four" />
             </div>
-
             <div className="orbit orbit-a" />
             <div className="orbit orbit-b" />
             <div className="orbit-dot" />
-
-            <div className="floating-code">
-              <span className="floating-code-label">CURRENT FOCUS</span>
-              <code><b>const</b> future = <em>'full-stack'</em>;</code>
-              <span className="floating-code-status">
-                <i /> ALWAYS LEARNING
-              </span>
-            </div>
-
-            <span className="hero-side-note">DESIGN / BUILD / ITERATE</span>
-            <span className="hero-art-number">001 — 004</span>
-          </div>
-
-          <div className="hero-bottomline">
-            <span>FROM IDEA TO IMPLEMENTATION.</span>
-            <a href="#about">SCROLL TO EXPLORE ↓</a>
           </div>
         </section>
 
-        <section className="about section-wrap" id="about">
-          <div className="section-marker">
-            <span>01</span>
-            <span>THE DEVELOPER</span>
-          </div>
-
-          <div className="about-main">
-            <p className="eyebrow">A LITTLE ABOUT ME</p>
-            <h2>
-              Bukan sekadar membuat website.
-              <span> Saya membangun solusi yang punya tujuan.</span>
-            </h2>
-            <p className="about-description">
-                  Dengan latar belakang S1 Sistem Informasi dan D3 Manajemen
-                  Informatika, saya mengembangkan kemampuan Full-Stack Development
-                  melalui proyek nyata. Saya berfokus membangun aplikasi web
-                  menggunakan Laravel, PHP, database, dan REST API, termasuk
-                  integrasi autentikasi serta sistem pembayaran.
-            </p>
-          </div>
-
-          <div className="about-aside">
-            <div className="aside-symbol">✳</div>
-            <p>
-              Curious by nature.
-              <br />
-              Built through practice.
-            </p>
-            <span>WILLI FEBRIANSYAH / 2026</span>
-          </div>
-        </section>
-
-        <section className="skills section-wrap" id="skills">
+        <section className="projects section-wrap" id="projects" aria-labelledby="projects-title">
           <div className="section-heading">
-            <div>
-              <p className="eyebrow">02 / TECHNICAL TOOLKIT</p>
-              <h2>Tools of the <span>trade.</span></h2>
-            </div>
-            <p className="section-aside">
-              Teknologi yang saya gunakan untuk merancang, membangun, dan
-              menguji aplikasi web.
-            </p>
+            <h2 id="projects-title">Proyek pilihan<span>.</span></h2>
           </div>
+          <div className="project-grid">
+            {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+          </div>
+        </section>
 
+        <section className="career section-wrap" id="career" aria-labelledby="career-title">
+          <div className="section-heading">
+            <h2 id="career-title">Pengalaman & pendidikan<span>.</span></h2>
+          </div>
+          <div className="career-grid">
+            <article className="career-card">
+              <h3>Pengalaman kerja</h3>
+              <p className="career-role">Operator Entri Data · BPS Kabupaten Kerinci</p>
+              <p className="career-detail">Juli–September 2023 · Kontrak</p>
+              <ul>
+                <li>Memasukkan isian kuesioner dan dokumen Sensus Pertanian 2023 (ST2023) ke aplikasi pengolahan data.</li>
+                <li>Memeriksa kelengkapan informasi sesuai prosedur kerja.</li>
+                <li>Mendukung ketelitian dan konsistensi data dalam proses pengolahan.</li>
+              </ul>
+            </article>
+
+            <article className="career-card">
+              <h3>Pendidikan</h3>
+              <p className="career-role">S1 Sistem Informasi</p>
+              <p className="career-detail">Universitas Metamedia · 2024–2026 · IPK 3,10</p>
+              <p className="career-role">D3 Manajemen Informatika</p>
+              <p className="career-detail">AMIK Depati Parbo · 2019–2022 · IPK 3,07</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="skills section-wrap" id="skills" aria-labelledby="skills-title">
+          <div className="section-heading">
+            <h2 id="skills-title">Keahlian teknis<span>.</span></h2>
+            <p className="section-aside">Teknologi, alat, dan praktik yang digunakan dalam proyek.</p>
+          </div>
           <div className="skill-grid">
             {skills.map((skill) => (
-              <article className="skill-card" key={skill.number}>
-                <div className="skill-card-top">
-                  <span>{skill.number} / 04</span>
-                  <span className="skill-cross">↗</span>
-                </div>
+              <article className="skill-card" key={skill.title}>
                 <h3>{skill.title}</h3>
                 <p>{skill.tools}</p>
               </article>
@@ -245,111 +280,22 @@ function App() {
           </div>
         </section>
 
-        <section className="projects section-wrap" id="projects">
-          <div className="section-heading projects-heading">
-            <div>
-              <p className="eyebrow">03 / SELECTED PROJECTS</p>
-              <h2>Proof of <span>practice.</span></h2>
-            </div>
-            <a
-              className="text-link"
-              href="https://github.com/willi121718"
-              target="_blank"
-              rel="noreferrer"
-            >
-              ALL REPOSITORIES <Arrow diagonal />
-            </a>
+        <section className="contact section-wrap" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Mari <span className="contact-lime">terhubung.</span></h2>
+          <p>Terbuka untuk posisi Junior Full-stack Developer, Backend Developer, Frontend Developer, Web Developer, dan IT Programmer.</p>
+          <p>Bahasa Inggris menengah, percakapan dasar.</p>
+          <div className="contact-links">
+            <a className="button button-lime" href={emailUrl}>Email <Arrow diagonal /></a>
+            <a className="button button-outline" href={githubUrl} target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>
+            <a className="button button-outline" href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal /></a>
+            {cvUrl && <a className="button button-outline" href={cvUrl} download>Unduh CV</a>}
           </div>
-
-          <div className="project-grid">
-            {projects.map((project) => (
-              <article
-                className={`project-card ${project.featured ? 'featured' : ''}`}
-                key={project.number}
-              >
-                <ProjectVisual project={project} />
-
-                <div className="project-info">
-                  <div className="project-title-row">
-                    <div>
-                      <p className="project-category">{project.category}</p>
-                      <h3>{project.name}<span>.</span></h3>
-                    </div>
-                    <span className="project-number">/{project.number}</span>
-                  </div>
-
-                  <p className="project-description">{project.description}</p>
-
-                  <div className="tech-list">
-                    {project.stack.map((tech) => (
-                      <span key={tech}>{tech}</span>
-                    ))}
-                  </div>
-
-                  <a
-                    className="project-link"
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    VIEW SOURCE CODE <Arrow diagonal />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <p className="project-note">
-            Laundrykan menampilkan screenshot aplikasi asli. Visual Kerinci
-            Kultur merupakan ilustrasi desain.
-          </p>
-        </section>
-
-        <section className="engineering section-wrap">
-          <div className="engineering-intro">
-            <p className="eyebrow">04 / ENGINEERING MINDSET</p>
-            <h2>Beyond the <span>interface.</span></h2>
-            <p>
-              Saya juga fokus pada hal-hal yang tidak selalu terlihat:
-              struktur data, alur transaksi, dan perilaku sistem ketika diuji.
-            </p>
-          </div>
-
-          <div className="engineering-list">
-            <div><span>01</span><strong>API Design & Integration</strong><span>↗</span></div>
-            <div><span>02</span><strong>Database & Migrations</strong><span>↗</span></div>
-            <div><span>03</span><strong>Payment Flow & Webhooks</strong><span>↗</span></div>
-            <div><span>04</span><strong>Automated Feature Testing</strong><span>↗</span></div>
-          </div>
-        </section>
-
-        <section className="contact section-wrap" id="contact">
-          <p className="eyebrow">05 / WHAT'S NEXT?</p>
-          <h2>
-            LET'S BUILD
-            <br />
-            <span>SOMETHING</span>
-            <br />
-            <span className="contact-lime">MEANINGFUL.</span>
-          </h2>
-          <p>
-            Terbuka untuk peluang kerja, kolaborasi, dan tantangan baru
-            di bidang pengembangan web.
-          </p>
-          <a
-  className="button button-lime"
-  href="mailto:willifebrian121718@gmail.com"
->
-  Email Me <Arrow diagonal />
-              </a>
         </section>
       </main>
 
       <footer className="footer section-wrap">
-        <a className="brand" href="#home">willi<span>.dev</span><i>®</i></a>
-        <p>DESIGNED & BUILT BY WILLI FEBRIANSYAH</p>
-        <a href="#home">BACK TO TOP ↑</a>
-        <span>© {new Date().getFullYear()}</span>
+        <p>© {new Date().getFullYear()} Willi Febriansyah</p>
+        <a href="#home">Kembali ke atas <span aria-hidden="true">↑</span></a>
       </footer>
     </div>
   )
